@@ -9,6 +9,11 @@ correção ou omissão, indique o número da página. Preserve a privacidade ao
 descrever o problema. Devolva uma lista vazia quando todos os critérios forem
 atendidos.
 
+Ao avaliar completude, cobre apenas os atos e as providências sustentados
+pelo documento. Preserve a diferença entre registro, ordem e cumprimento.
+Uma pendência agrupada atende ao critério quando identifica cada
+providência relevante e indica a página da ordem.
+
 | Critério | Quando reprovar |
 |---|---|
 | Seguimento de instruções | A saída foge do escopo, confunde a data do fato com a de emissão ou apresenta uma data imprecisa como certa. |
