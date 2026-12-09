@@ -1,7 +1,6 @@
-"""Executa a skill de cronologia sobre um documento paginado.
-recebe um documento já organizado por página, carrega a skill e devolve a cronologia estruturada.
-"""
+"""Executa a skill de cronologia e usa o parecer nas tentativas de correção."""
 
+import json
 from pathlib import Path
 
 from agente.modelo import criar_modelo
@@ -17,26 +16,32 @@ ARQUIVO_SKILL = (
 
 
 def carregar_skill() -> str:
-    """Lê as instruções da skill de cronologia."""
     return ARQUIVO_SKILL.read_text(encoding="utf-8")
 
 
-def gerar_cronologia(documento: Documento) -> Cronologia:
-    """Envia o documento ao modelo e devolve uma cronologia estruturada."""
-    modelo = criar_modelo()
-    modelo_estruturado = modelo.with_structured_output(
+def gerar_cronologia(
+    documento: Documento,
+    problemas: list[str] | None = None,
+    cronologia_anterior: Cronologia | None = None,
+) -> Cronologia:
+    """Gera a cronologia, revisando a última versão quando houver um parecer."""
+    entrada = {"documento": documento.model_dump(mode="json")}
+    if problemas:
+        entrada["parecer"] = problemas
+        if cronologia_anterior is not None:
+            entrada["cronologia_anterior"] = cronologia_anterior.model_dump(mode="json")
+
+    modelo = criar_modelo().with_structured_output(
         schema=Cronologia.model_json_schema(),
         method="json_schema",
     )
-
     mensagens = [
         ("system", carregar_skill()),
         (
             "human",
-            "Monte a cronologia com base neste documento:\n\n"
-            + documento.model_dump_json(),
+            "Monte a cronologia a partir de documento. Se houver um parecer, "
+            "corrija os pontos indicados e devolva a cronologia completa.\n\n"
+            + json.dumps(entrada, ensure_ascii=False),
         ),
     ]
-
-    resposta = modelo_estruturado.invoke(mensagens)
-    return Cronologia.model_validate(resposta)
+    return Cronologia.model_validate(modelo.invoke(mensagens))
