@@ -30,9 +30,11 @@ desta skill durante a análise.
 4. Para cada item, registre a data em `DD-MM-AAAA`, uma descrição do fato, o
    identificador do documento, o número original da página e um trecho curto,
    copiado daquela página, que sustente o acontecimento e sua data.
-5. Registre em `pendencias` os acontecimentos com data imprecisa, versões
-   divergentes ou evidência insuficiente. Inclua a página quando ela puder ser
-   identificada. Reserve `eventos` para itens com data e fonte verificáveis.
+5. Registre em `pendencias` as datas imprecisas, as versões divergentes
+   e as providências expressamente determinadas cuja execução não esteja
+   demonstrada nas páginas fornecidas. Para cada providência, descreva
+   o que foi determinado, indique a página da ordem e diga que a execução
+   não pôde ser confirmada no material analisado.
 6. Consolide ocorrências repetidas e ordene os eventos do mais antigo para o
    mais recente. Se não houver eventos verificáveis, devolva `eventos` como
    lista vazia e explique o motivo em `pendencias`.
