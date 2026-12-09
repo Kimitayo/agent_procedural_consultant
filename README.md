@@ -88,16 +88,6 @@ Os testes usam respostas simuladas do gerador e do avaliador. A suíte cobre os 
 | Página inválida | A verificação local aponta a referência e solicita correção. |
 | Campo obrigatório ausente | O schema identifica o campo e o grafo solicita correção. |
 
-## Deploy no Streamlit Community Cloud
-
-Na criação do app, selecione o repositório do projeto, a branch de publicação e `interface/app.py` como **Main file path**. Em **Advanced settings**, selecione **Python 3.12** e configure a chave real em **Secrets** no formato TOML.
-
-```toml
-GOOGLE_API_KEY = "SUA_CHAVE"
-CHAT_MODEL = "google_genai:gemini-3.1-flash-lite"
-```
-
-Salve e selecione **Deploy**. O Community Cloud fornece o link `streamlit.app`. [Guia de deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Configuração de secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
 ## Arquivos principais
 
